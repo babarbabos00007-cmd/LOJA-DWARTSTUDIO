@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DW Art Studio | Arte em pedras naturais</title>
+  <meta
+    name="description"
+    content="DW Art Studio: esculturas em pedra, colares decorativos, terços, vasos e acrílicos autorais em pedras naturais, com aura sofisticada e espiritual."
+  />
+
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <!-- CSS base -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Fonte Zalando Sans Expanded -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://variable-font-helper.web.app/api/fonts/Zalando%20Sans%20Expanded"
+  />
+</head>
+<body>
+  <div class="site-wrapper">
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <div class="logo-area">
+          <a
+            href="index.html"
+            class="logo-text"
+            aria-label="Ir para a página inicial da DW Art Studio"
+          >
+            <span>DW</span> Art Studio
+          </a>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link active">Início</a>
+            </li>
+            <li class="nav-item">
+              <a href="sobre.html" class="nav-link">Sobre</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+              <a
+                href="produtos.html"
+                class="nav-link nav-link-dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                Produtos
+              </a>
+              <div
+                class="dropdown-menu"
+                aria-label="Categorias de produtos em ordem alfabética de A a Z"
+              >
+                <div class="dropdown-column">
+                  <a
+                    href="produtos.html?categoria=Acrilicos"
+                    class="dropdown-link"
+                    >Acrílicos Decorativos</a
+                  >
+                  <a
+                    href="produtos.html?categoria=Colares"
+                    class="dropdown-link"
+                    >Colares Decorativos</a
+                  >
+                  <a
+                    href="produtos.html?categoria=Esculturas"
+                    class="dropdown-link"
+                    >Esculturas em Pedra</a
+                  >
+                  <a
+                    href="produtos.html?categoria=Ganchos"
+                    class="dropdown-link"
+                    >Ganchos Energéticos</a
+                  >
+                  <a
+                    href="produtos.html?categoria=Terços"
+                    class="dropdown-link"
+                    >Terços Artesanais</a
+                  >
+                  <a
+                    href="produtos.html?categoria=Vasos"
+                    class="dropdown-link"
+                    >Vasos com Pedras</a
+                  >
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Barra de busca moderna no topo -->
+        <div class="header-search-bar">
+          <form
+            class="search-form"
+            role="search"
+            aria-label="Buscar produtos"
+          >
+            <span class="search-icon-inline" aria-hidden="true">🔍</span>
+            <label for="header-search" class="sr-only">Buscar produtos</label>
+            <input
+              type="search"
+              id="header-search"
+              class="search-input"
+              placeholder="Buscar pedras, esculturas, colares..."
+              autocomplete="off"
+            />
+            <button type="submit" class="search-submit" aria-label="Buscar">
+              Buscar
+            </button>
+          </form>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="cart-button"
+            aria-label="Abrir carrinho"
+            data-cart-toggle
+          >
+            <span class="icon-cart" aria-hidden="true"></span>
+            <span class="cart-count" aria-label="Itens no carrinho">0</span>
+          </button>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Entrar</a>
+            <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+          </div>
+
+          <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CARRINHO SLIDE-OUT -->
+    <aside
+      class="cart-sidebar"
+      aria-label="Carrinho de compras"
+      data-cart-sidebar
+    >
+      <div class="cart-header">
+        <h2 class="cart-title">Seu carrinho</h2>
+        <button
+          class="cart-close"
+          aria-label="Fechar carrinho"
+          data-cart-close
+        >
+          &times;
+        </button>
+      </div>
+      <div class="cart-content">
+        <ul class="cart-items" data-cart-items></ul>
+        <div class="cart-empty" data-cart-empty>
+          <p>Seu carrinho está vazio no momento.</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-summary">
+          <span>Total:</span>
+          <span class="cart-total-value" data-cart-total>R$ 0,00</span>
+        </div>
+        <button
+          class="btn btn-primary btn-full"
+          type="button"
+          data-checkout
+        >
+          Finalizar compra
+        </button>
+      </div>
+    </aside>
+
+    <div class="overlay" data-overlay></div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+      <!-- HERO -->
+      <section class="section hero" aria-labelledby="hero-title">
+        <div class="hero-content will-animate">
+          <p class="hero-eyebrow">Coleção Essência Mineral</p>
+          <h1 id="hero-title" class="hero-title">
+            Arte em pedras naturais para transformar energia e espaços.
+          </h1>
+          <p class="hero-subtitle">
+            Peças artísticas únicas em pedras naturais com energia, criadas
+            para harmonizar ambientes, elevar a decoração e conectar arte,
+            luz e intenção.
+          </p>
+          <div class="hero-actions">
+            <a href="produtos.html" class="btn btn-primary">Ver produtos</a>
+            <a href="sobre.html" class="btn btn-outline"
+              >Coleções em destaque</a
+            >
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span class="hero-badge-text"
+              >Pedras naturais curadas peça a peça</span
+            >
+          </div>
+        </div>
+
+        <div class="hero-media will-animate">
+          <div class="hero-image" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- PEDRAS NATURAIS EXCLUSIVAS -->
+      <section
+        class="section section-highlight"
+        aria-labelledby="highlight-title"
+      >
+        <header class="section-header">
+          <h2 id="highlight-title" class="section-title">
+            Pedras naturais exclusivas
+          </h2>
+          <p class="section-subtitle">
+            Seleção curada de pedras com energia única, lapidadas para
+            composições artísticas que combinam sofisticação, minimalismo e
+            espiritualidade.
+          </p>
+        </header>
+
+        <div class="highlight-grid">
+          <article class="highlight-card will-animate">
+            <div
+              class="highlight-image image-quartzo-rosa"
+              aria-hidden="true"
+            ></div>
+            <h3 class="highlight-title">Quartzo Rosa Calmante</h3>
+            <p class="highlight-text">
+              Esculturas suaves que irradiam acolhimento, amor-próprio e
+              delicadeza, perfeitas para pontos de luz em estantes e mesas
+              laterais.
+            </p>
+          </article>
+
+          <article class="highlight-card will-animate">
+            <div
+              class="highlight-image image-ametista"
+              aria-hidden="true"
+            ></div>
+            <h3 class="highlight-title">Ametista Intuitiva</h3>
+            <p class="highlight-text">
+              Peças com aura mística para espaços de meditação, altares
+              modernos e ambientes que pedem contemplação e silêncio.
+            </p>
+          </article>
+
+          <article class="highlight-card will-animate">
+            <div
+              class="highlight-image image-drusa"
+              aria-hidden="true"
+            ></div>
+            <h3 class="highlight-title">Drusas Esculturais</h3>
+            <p class="highlight-text">
+              Formas orgânicas em evidência, com brilhos naturais que
+              dialogam com design contemporâneo e decoração artística.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PEÇAS MAIS DESEJADAS -->
+      <section
+        class="section section-bestsellers"
+        aria-labelledby="bestsellers-title"
+      >
+        <header class="section-header">
+          <h2 id="bestsellers-title" class="section-title">
+            Peças mais desejadas
+          </h2>
+          <p class="section-subtitle">
+            Criações que se tornaram ícones da DW Art Studio, unindo pedras
+            naturais, curvas delicadas e presença marcante na decoração.
+          </p>
+        </header>
+
+        <div class="product-grid">
+          <article
+            class="product-card will-animate"
+            data-product-id="1"
+            data-category="Esculturas"
+            data-price="320"
+          >
+            <div class="product-image-wrapper">
+              <div
+                class="product-image image-escultura-quartzo"
+                aria-hidden="true"
+              ></div>
+              <button
+                class="product-favorite"
+                type="button"
+                aria-label="Favoritar Escultura em Quartzo Rosa Aura"
+              >
+                <span class="icon-heart" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Esculturas em Pedra</p>
+              <h3 class="product-name">Escultura em Quartzo Rosa Aura</h3>
+              <p class="product-price">R$ 320,00</p>
+            </div>
+            <div class="product-actions">
+              <a
+                href="produtos.html#produto-1"
+                class="btn btn-outline btn-sm"
+                >Ver detalhes</a
+              >
+              <button
+                class="btn btn-primary btn-sm"
+                type="button"
+                data-action="add-to-cart"
+              >
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="product-card will-animate"
+            data-product-id="2"
+            data-category="Colares"
+            data-price="189"
+          >
+            <div class="product-image-wrapper">
+              <div
+                class="product-image image-colar-ametista"
+                aria-hidden="true"
+              ></div>
+              <button
+                class="product-favorite"
+                type="button"
+                aria-label="Favoritar Colar Decorativo Ametista Luz"
+              >
+                <span class="icon-heart" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Colares Decorativos</p>
+              <h3 class="product-name">Colar Decorativo Ametista Luz</h3>
+              <p class="product-price">R$ 189,00</p>
+            </div>
+            <div class="product-actions">
+              <a
+                href="produtos.html#produto-2"
+                class="btn btn-outline btn-sm"
+                >Ver detalhes</a
+              >
+              <button
+                class="btn btn-primary btn-sm"
+                type="button"
+                data-action="add-to-cart"
+              >
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="product-card will-animate"
+            data-product-id="3"
+            data-category="Terços"
+            data-price="210"
+          >
+            <div class="product-image-wrapper">
+              <div
+                class="product-image image-terco-pedras"
+                aria-hidden="true"
+              ></div>
+              <button
+                class="product-favorite"
+                type="button"
+                aria-label="Favoritar Terço em Pedras de Quartzo"
+              >
+                <span class="icon-heart" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Terços Artesanais</p>
+              <h3 class="product-name">Terço em Pedras de Quartzo</h3>
+              <p class="product-price">R$ 210,00</p>
+            </div>
+            <div class="product-actions">
+              <a
+                href="produtos.html#produto-3"
+                class="btn btn-outline btn-sm"
+                >Ver detalhes</a
+              >
+              <button
+                class="btn btn-primary btn-sm"
+                type="button"
+                data-action="add-to-cart"
+              >
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="product-card will-animate"
+            data-product-id="4"
+            data-category="Vasos"
+            data-price="280"
+          >
+            <div class="product-image-wrapper">
+              <div
+                class="product-image image-vaso-cristal"
+                aria-hidden="true"
+              ></div>
+              <button
+                class="product-favorite"
+                type="button"
+                aria-label="Favoritar Vaso em Cristal Lapidado"
+              >
+                <span class="icon-heart" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Vasos com Pedras</p>
+              <h3 class="product-name">Vaso em Cristal Lapidado</h3>
+              <p class="product-price">R$ 280,00</p>
+            </div>
+            <div class="product-actions">
+              <a
+                href="produtos.html#produto-4"
+                class="btn btn-outline btn-sm"
+                >Ver detalhes</a
+              >
+              <button
+                class="btn btn-primary btn-sm"
+                type="button"
+                data-action="add-to-cart"
+              >
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRÉVIA SOBRE -->
+      <section class="section section-about-preview">
+        <div class="about-preview-content will-animate">
+          <h2 class="section-title">DW Art Studio</h2>
+          <p class="section-subtitle">
+            Um ateliê dedicado a transformar pedras naturais em arte para
+            espaços que valorizam energia, silêncio e presença.
+          </p>
+          <a href="sobre.html" class="btn btn-outline">Conhecer a história</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 class="footer-title">DW Art Studio</h3>
+          <p class="footer-text">
+            Peças autorais em pedras naturais para quem busca ambientes com
+            presença, significado e energia refinada.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Coleções</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="produtos.html?categoria=Esculturas"
+                >Esculturas em Pedra</a
+              >
+            </li>
+            <li>
+              <a href="produtos.html?categoria=Colares"
+                >Colares Decorativos</a
+              >
+            </li>
+            <li>
+              <a href="produtos.html?categoria=Terços">Terços Artesanais</a>
+            </li>
+            <li>
+              <a href="produtos.html?categoria=Acrilicos"
+                >Acrílicos Decorativos</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Contato</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:contato@dwartstudio.com.br"
+                >contato@dwartstudio.com.br</a
+              >
+            </li>
+            <li><a href="#">Instagram @dw.artstudio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="current-year"></span> DW Art Studio. Todos os
+          direitos reservados.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/login.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearSpan = document.getElementById("current-year");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>

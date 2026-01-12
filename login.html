@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar | DW Art Studio</title>
+  <meta name="description" content="Acesse sua conta DW Art Studio com e-mail, CPF ou CNPJ. Login seguro para acompanhar pedidos e favoritos." />
+
+  <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon" />
+
+  <!-- CSS base -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Fonte Zalando Sans Expanded -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://variable-font-helper.web.app/api/fonts/Zalando%20Sans%20Expanded" />
+</head>
+<body>
+  <div class="site-wrapper">
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <div class="logo-area">
+          <a href="index.html" class="logo-text" aria-label="Ir para a página inicial da DW Art Studio">
+            <span>DW</span> Art Studio
+          </a>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Início</a>
+            </li>
+            <li class="nav-item">
+              <a href="sobre.html" class="nav-link">Sobre</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+              <a href="produtos.html" class="nav-link nav-link-dropdown" aria-haspopup="true" aria-expanded="false">
+                Produtos
+              </a>
+              <div class="dropdown-menu" aria-label="Categorias de produtos em ordem alfabética de A a Z">
+                <div class="dropdown-column">
+                  <a href="produtos.html?categoria=Acrilicos" class="dropdown-link">Acrílicos Decorativos</a>
+                  <a href="produtos.html?categoria=Colares" class="dropdown-link">Colares Decorativos</a>
+                  <a href="produtos.html?categoria=Esculturas" class="dropdown-link">Esculturas em Pedra</a>
+                  <a href="produtos.html?categoria=Ganchos" class="dropdown-link">Ganchos Energéticos</a>
+                  <a href="produtos.html?categoria=Terços" class="dropdown-link">Terços Artesanais</a>
+                  <a href="produtos.html?categoria=Vasos" class="dropdown-link">Vasos com Pedras</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-wrapper">
+            <button class="search-toggle" aria-label="Abrir busca" aria-expanded="false">
+              <span class="icon-search" aria-hidden="true"></span>
+            </button>
+            <form class="search-form" role="search" aria-label="Buscar produtos">
+              <label for="header-search" class="sr-only">Buscar produtos</label>
+              <input
+                type="search"
+                id="header-search"
+                class="search-input"
+                placeholder="Buscar pedras, esculturas, colares..."
+                autocomplete="off"
+              />
+              <button type="submit" class="search-submit" aria-label="Buscar">
+                <span class="icon-search" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+
+          <button class="cart-button" aria-label="Abrir carrinho" data-cart-toggle>
+            <span class="icon-cart" aria-hidden="true"></span>
+            <span class="cart-count" aria-label="Itens no carrinho">0</span>
+          </button>
+
+          <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Entrar</a>
+            <a href="cadastro.html" class="btn btn-primary">Cadastrar</a>
+          </div>
+
+          <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+            <span class="menu-line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CARRINHO SLIDE-OUT -->
+    <aside class="cart-sidebar" aria-label="Carrinho de compras" data-cart-sidebar>
+      <div class="cart-header">
+        <h2 class="cart-title">Seu carrinho</h2>
+        <button class="cart-close" aria-label="Fechar carrinho" data-cart-close>&times;</button>
+      </div>
+      <div class="cart-content">
+        <ul class="cart-items" data-cart-items></ul>
+        <div class="cart-empty" data-cart-empty>
+          <p>Seu carrinho está vazio no momento.</p>
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-summary">
+          <span>Total:</span>
+          <span class="cart-total-value" data-cart-total>R$ 0,00</span>
+        </div>
+        <button class="btn btn-primary btn-full" type="button" data-checkout>
+          Finalizar compra
+        </button>
+      </div>
+    </aside>
+
+    <div class="overlay" data-overlay></div>
+
+    <!-- CONTEÚDO PRINCIPAL - LOGIN -->
+    <main class="main-content">
+      <section class="page-auth" aria-labelledby="login-title">
+        <div class="form-card" data-auth-context="login">
+          <header class="form-header">
+            <h1 id="login-title" class="form-title">Entrar na sua conta</h1>
+            <p class="form-subtitle">
+              Acesse para acompanhar pedidos, salvar favoritos e gerenciar seus dados com segurança.
+            </p>
+          </header>
+
+          <form class="form-body" id="login-form" novalidate data-login-form>
+            <!-- E-mail / CPF / CNPJ -->
+            <div class="form-group">
+              <label for="login-identifier" class="form-label">
+                E-mail, CPF ou CNPJ
+              </label>
+              <p class="form-help">
+                Você pode entrar usando o mesmo dado que cadastrou na DW Art Studio.
+              </p>
+              <input
+                type="text"
+                id="login-identifier"
+                name="identifier"
+                class="form-input"
+                placeholder="seuemail@exemplo.com ou 000.000.000-00"
+                autocomplete="username"
+                required
+                data-login-identifier
+              />
+              <span class="form-message error" data-error-identifier hidden>
+                Informe um e-mail, CPF ou CNPJ válido.
+              </span>
+            </div>
+
+            <!-- Senha -->
+            <div class="form-group">
+              <label for="login-password" class="form-label">
+                Senha
+              </label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="form-input"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+                data-login-password
+              />
+              <div class="form-row-inline">
+                <div class="form-checkbox-row">
+                  <input
+                    type="checkbox"
+                    id="remember-me"
+                    name="remember"
+                    data-remember
+                  />
+                  <label for="remember-me">Manter conectado neste dispositivo</label>
+                </div>
+                <a href="#" class="form-link">Esqueci minha senha</a>
+              </div>
+              <span class="form-message error" data-error-password hidden>
+                Informe sua senha para continuar.
+              </span>
+            </div>
+
+            <!-- Ações -->
+            <div class="form-actions">
+              <button type="submit" class="btn-submit" data-login-submit>
+                Continuar
+              </button>
+
+              <div class="form-divider">
+                <span class="form-divider-line"></span>
+                <span class="form-divider-text">ou</span>
+                <span class="form-divider-line"></span>
+              </div>
+
+              <!-- Entrar sem senha (passwordless / magic link futura integração) -->
+              <button type="button" class="btn-secondary-outline" data-login-magic-link>
+                Entrar sem senha
+              </button>
+            </div>
+
+            <!-- Mensagem global de erro/sucesso -->
+            <div class="form-message error" data-error-global hidden>
+              Não foi possível entrar. Verifique seus dados ou tente novamente em alguns instantes.
+            </div>
+          </form>
+
+          <footer class="form-footer">
+            <p>
+              Ainda não tem cadastro?
+              <a href="cadastro.html">Criar conta DW Art Studio</a>
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 class="footer-title">DW Art Studio</h3>
+          <p class="footer-text">
+            Peças autorais em pedras naturais para quem busca ambientes com presença, significado e energia refinada.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Coleções</h3>
+          <ul class="footer-links">
+            <li><a href="produtos.html?categoria=Esculturas">Esculturas em Pedra</a></li>
+            <li><a href="produtos.html?categoria=Colares">Colares Decorativos</a></li>
+            <li><a href="produtos.html?categoria=Terços">Terços Artesanais</a></li>
+            <li><a href="produtos.html?categoria=Acrilicos">Acrílicos Decorativos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">Contato</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:contato@dwartstudio.com.br">contato@dwartstudio.com.br</a></li>
+            <li><a href="#">Instagram @dw.artstudio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> DW Art Studio. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/login.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var yearSpan = document.getElementById("current-year");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
+</body>
+</html>

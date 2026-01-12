@@ -1,0 +1,156 @@
+/* ==========================================================================
+   DW ART STUDIO - CSS RESET
+   --------------------------------------------------------------------------
+   Baseado em resets modernos e boas práticas atuais [web:16][web:18][web:24].
+   - Remove margens/paddings padrão
+   - Garante box-sizing consistente
+   - Normaliza tipografia básica
+   - Prepara para layout fluido e acessível
+   ========================================================================== */
+
+/* Box-sizing global para layout previsível */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* [web:16][web:23] */
+}
+
+/* Remove margens e paddings padrão dos elementos mais comuns */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0; /* [web:18][web:24] */
+}
+
+/* Define tipografia de base (será refinada em variables.css) */
+html {
+  /* Suaviza fontes e melhora legibilidade inicial */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; /* [web:16][web:19] */
+
+  /* Scroll suave global (respeitado pelo prefers-reduced-motion) */
+  scroll-behavior: smooth;
+}
+
+/* Garante que body ocupe toda a altura e seja flexível para layouts 100vh */
+body {
+  min-height: 100vh;
+  line-height: 1.5; /* Melhor legibilidade padrão [web:18][web:23] */
+}
+
+/* Remove bullets e espaçamentos padrão de listas (ul/ol) */
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* [web:24][web:30] */
+}
+
+/* Links sem sublinhado padrão (será customizado nos estilos globais) */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Imagens e mídias responsivas por padrão */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%; /* [web:18][web:23] */
+}
+
+/* Botões e inputs sem estilos inconsistentes entre navegadores */
+button,
+input,
+textarea,
+select {
+  margin: 0;
+  font: inherit; /* herda tipografia global */
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* Botão com cursor padrão de interação */
+button {
+  cursor: pointer;
+}
+
+/* Remove estilos padrão de listas de descrição */
+dl,
+dd {
+  margin: 0;
+}
+
+/* Tabelas com colapso de borda padrão */
+table {
+  border-collapse: collapse;
+  border-spacing: 0; /* [web:24] */
+}
+
+/* Elementos semânticos como block-level por padrão */
+main,
+section,
+header,
+footer,
+nav,
+aside,
+article,
+figure,
+figcaption {
+  display: block; /* [web:24][web:30] */
+}
+
+/* Campos de formulário acessíveis, sem resize horizontal quebrando layout */
+textarea {
+  resize: vertical;
+}
+
+/* Remove estilo padrão do focus em navegadores antigos,
+   mas mantém capacidade de receber outline customizado nos estilos globais */
+:focus {
+  outline: none;
+}
+
+/* Classe utilitária para leitores de tela (acessibilidade) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Respeita usuários com preferência por redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* [web:17][web:23] */
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

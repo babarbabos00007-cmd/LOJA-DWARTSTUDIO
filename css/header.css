@@ -1,0 +1,440 @@
+/* ==========================================================================
+   DW ART STUDIO - HEADER
+   --------------------------------------------------------------------------
+   Header fixo com navegação principal, logo, barra de busca superior
+   e ações (carrinho + autenticação).
+   ========================================================================== */
+
+/* HEADER FIXO ----------------------------------------------------------- */
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+/* Container principal do header */
+
+.header-container {
+  max-width: var(--max-width-container);
+  margin-inline: auto;
+  padding: 0.75rem var(--page-padding-inline-desktop);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+/* LOGO ------------------------------------------------------------------ */
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.logo-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.logo-text span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--color-gold);
+  font-size: 0.8rem;
+}
+
+/* NAVEGAÇÃO ------------------------------------------------------------- */
+
+.main-nav {
+  flex: 1;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  padding: 0.1rem 0;
+  transition:
+    color var(--transition-default),
+    opacity var(--transition-default);
+}
+
+/* estado ativo + hover */
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link.active {
+  color: var(--color-text);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-text);
+}
+
+/* Dropdown de Produtos -------------------------------------------------- */
+
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-link-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link-dropdown::after {
+  content: "▾";
+  font-size: 0.7rem;
+}
+
+/* menu suspenso */
+
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  min-width: 260px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-medium);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity var(--transition-default),
+    visibility var(--transition-default),
+    transform var(--transition-default);
+}
+
+.dropdown-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dropdown-link {
+  font-size: var(--font-size-sm);
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  transition:
+    background-color var(--transition-default),
+    color var(--transition-default);
+}
+
+.dropdown-link:hover {
+  background-color: rgba(249, 225, 233, 0.45);
+  color: var(--color-text);
+}
+
+/* abre dropdown no hover em desktop */
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+/* AÇÕES DO HEADER ------------------------------------------------------- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* BARRA DE BUSCA SUPERIOR (MODERNA) ------------------------------------ */
+
+.header-search-bar {
+  flex: 1.4;
+  max-width: 460px;
+}
+
+.search-form {
+  position: relative;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.55rem 1rem 0.55rem 2.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background-color: #fafafa;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  transition:
+    border-color var(--transition-default),
+    box-shadow var(--transition-default),
+    background-color var(--transition-default),
+    transform var(--transition-fast);
+}
+
+.search-input::placeholder {
+  color: #b8b8b8;
+}
+
+/* ícone de lupa embutido na esquerda (a única que fica) */
+
+.search-icon-inline {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #b8b8b8;
+  pointer-events: none;
+}
+
+/* sumimos com o botão de submit visualmente, mantendo acessibilidade */
+
+.search-submit {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  color: transparent;
+  font-size: 0;
+}
+
+/* foco */
+
+.search-input:focus-visible,
+.search-input:focus {
+  outline: none;
+  border-color: rgba(201, 162, 74, 0.7);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.3);
+  transform: translateY(-0.5px);
+}
+
+/* CART ------------------------------------------------------------------ */
+
+.cart-button {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: #f7f7f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-default),
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.cart-button:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.icon-cart::before {
+  content: "🛒";
+  font-size: 0.9rem;
+}
+
+/* badge com quantidade */
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--color-text);
+  color: #ffffff;
+  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BOTÕES DE AUTENTICAÇÃO ------------------------------------------------ */
+
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* utilitários de botão */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-default),
+    color var(--transition-default),
+    border-color var(--transition-default),
+    box-shadow var(--transition-default),
+    transform var(--transition-default);
+}
+
+.btn-primary {
+  background-color: var(--color-text);
+  color: #ffffff;
+  border-color: var(--color-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold-deep);
+  border-color: var(--color-gold-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--color-text);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-text);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* MENU HAMBÚRGUER (MOBILE) --------------------------------------------- */
+
+.menu-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: #f7f7f7;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  transition:
+    background-color var(--transition-default),
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.menu-line {
+  width: 17px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #333333;
+}
+
+.menu-toggle:hover {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ESTADOS MOBILE -------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .header-container {
+    padding-inline: var(--page-padding-inline-mobile);
+    gap: var(--space-md);
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 0;
+    top: var(--header-height-mobile);
+    background-color: #ffffff;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--transition-default),
+      visibility var(--transition-default),
+      transform var(--transition-default);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-lg) var(--page-padding-inline-mobile);
+  }
+
+  .header-search-bar {
+    order: 2;
+    max-width: none;
+  }
+
+  .auth-buttons {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-header.is-open .main-nav {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* alturas de header */
+
+:root {
+  --header-height-desktop: 72px;
+  --header-height-mobile: 64px;
+}

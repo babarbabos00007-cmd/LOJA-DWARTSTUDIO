@@ -1,0 +1,357 @@
+/* ==========================================================================
+   DW ART STUDIO - FORMS
+   --------------------------------------------------------------------------
+   Estilos globais de formulários (login, cadastro, recuperação de senha).
+   - Layout centralizado
+   - Cartões em estilo vidro suave
+   - Campos acessíveis com labels
+   ========================================================================== */
+
+/* WRAPPER GERAL DAS PÁGINAS DE FORM ------------------------------------- */
+
+.page-auth {
+  min-height: calc(100vh - var(--header-height-desktop));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--page-padding-inline-desktop);
+  background: radial-gradient(
+      circle at top left,
+      rgba(249, 225, 233, 0.6),
+      transparent 55%
+    ),
+    #ffffff;
+}
+
+@media (max-width: 768px) {
+  .page-auth {
+    min-height: calc(100vh - var(--header-height-mobile));
+    padding: var(--space-xl) var(--page-padding-inline-mobile);
+  }
+}
+
+/* CARTÃO DO FORM --------------------------------------------------------- */
+
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-xl);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: blur(14px); /* glassmorphism suave [web:68][web:72] */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 480px) {
+  .form-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+/* Cabeçalho do formulário (título + texto) */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.form-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+/* CORPO DO FORM ---------------------------------------------------------- */
+
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Grupo de campos */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Label dos campos */
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Informação auxiliar (ex: “Use seu e-mail ou CPF/CNPJ”) */
+.form-help {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* CAMPO DE INPUT PADRÃO -------------------------------------------------- */
+
+.form-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-soft);
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-size-sm);
+  transition:
+    border-color var(--transition-default),
+    box-shadow var(--transition-default),
+    background-color var(--transition-default),
+    transform var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: #aaaaaa;
+}
+
+/* foco */
+.form-input:focus-visible,
+.form-input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.25);
+  background-color: #ffffff;
+}
+
+/* estados opcionais */
+.form-input.is-invalid {
+  border-color: var(--color-error);
+}
+
+.form-input.is-valid {
+  border-color: var(--color-success);
+}
+
+/* LINHA ENTRE CAMPOS E AÇÕES --------------------------------------------- */
+
+.form-row-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: 0.25rem;
+}
+
+/* link padrão (Esqueci minha senha, Criar conta, etc.) */
+.form-link {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--transition-default),
+    text-underline-offset var(--transition-default);
+}
+
+.form-link:hover {
+  color: var(--color-gold-deep);
+  text-underline-offset: 4px;
+}
+
+/* BOTÕES PRINCIPAIS ------------------------------------------------------ */
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* botão full width já herdando .btn do header.css */
+.btn-form-primary {
+  @extend .btn-primary; /* se não usar pré-processador, use as regras abaixo */
+}
+
+/* fallback para projetos sem pré-processador */
+.btn-submit {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-text);
+  background-color: var(--color-text);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition:
+    background-color var(--transition-default),
+    border-color var(--transition-default),
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.btn-submit:hover {
+  background-color: var(--color-gold-deep);
+  border-color: var(--color-gold-deep);
+  transform: var(--transform-hover-raise);
+  box-shadow: var(--shadow-soft);
+}
+
+/* botão secundário (ex: Entrar sem senha) */
+.btn-secondary-outline {
+  width: 100%;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-soft);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition:
+    background-color var(--transition-default),
+    border-color var(--transition-default),
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.btn-secondary-outline:hover {
+  border-color: var(--color-gold);
+  background: linear-gradient(
+    90deg,
+    rgba(249, 225, 233, 0.5),
+    rgba(255, 255, 255, 0.9)
+  );
+  transform: var(--transform-hover-raise);
+  box-shadow: var(--shadow-soft);
+}
+
+/* DIVISOR ENTRE SEÇÕES DO FORM ------------------------------------------ */
+
+.form-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.form-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.09),
+    transparent
+  );
+}
+
+.form-divider-text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-muted);
+}
+
+/* MENSAGENS DE ERRO / INFO ---------------------------------------------- */
+
+.form-message {
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+.form-message.error {
+  color: var(--color-error);
+}
+
+.form-message.success {
+  color: var(--color-success);
+}
+
+/* CHECKBOX / OPÇÕES ------------------------------------------------------ */
+
+.form-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.form-checkbox-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-soft);
+  appearance: none;
+  background-color: #ffffff;
+  display: inline-block;
+  position: relative;
+}
+
+.form-checkbox-row input[type="checkbox"]:checked {
+  border-color: var(--color-gold-deep);
+  background-color: var(--color-gold-deep);
+}
+
+.form-checkbox-row input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 3px 3px;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(35deg);
+}
+
+/* CAMPOS EM LINHA (CPF/CNPJ + E-MAIL, etc.) ------------------------------ */
+
+.form-row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+/* LINK FINAL (JÁ TEM CONTA? ENTRE / NÃO TEM CONTA? CADASTRE-SE) --------- */
+
+.form-footer {
+  margin-top: var(--space-sm);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.form-footer a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--transition-default),
+    text-underline-offset var(--transition-default);
+}
+
+.form-footer a:hover {
+  color: var(--color-gold-deep);
+  text-underline-offset: 4px;
+}

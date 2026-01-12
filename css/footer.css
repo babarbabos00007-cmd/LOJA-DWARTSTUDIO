@@ -1,0 +1,115 @@
+/* ==========================================================================
+   DW ART STUDIO - FOOTER
+   --------------------------------------------------------------------------
+   Rodapé sofisticado, minimalista e consistente com o restante do layout.
+   ========================================================================== */
+
+.main-footer {
+  border-top: var(--border-subtle);
+  background-color: #ffffff;
+}
+
+.footer-container {
+  max-width: var(--max-width-container);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--page-padding-inline-desktop);
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.2fr 1.4fr;
+  gap: var(--space-xl);
+}
+
+/* Colunas do footer */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  max-width: 22rem;
+}
+
+/* Lista de links */
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-links a {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  position: relative;
+  padding-bottom: 0.05rem;
+  transition:
+    color var(--transition-default),
+    transform var(--transition-default);
+}
+
+/* sublinhado elegante em hover */
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15rem;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--color-gold),
+    var(--color-soft-pink)
+  );
+  transition: width var(--transition-default);
+}
+
+.footer-links a:hover {
+  color: var(--color-text);
+  transform: translateY(-1px);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* Linha inferior do footer */
+.footer-bottom {
+  border-top: var(--border-subtle);
+  padding: var(--space-sm) var(--page-padding-inline-desktop);
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
+}
+
+/* RESPONSIVIDADE DO FOOTER */
+
+@media (max-width: 1024px) {
+  .footer-container {
+    padding-inline: var(--page-padding-inline-mobile);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-text {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    padding-inline: var(--page-padding-inline-mobile);
+  }
+}

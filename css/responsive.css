@@ -1,0 +1,131 @@
+/* ==========================================================================
+   DW ART STUDIO - RESPONSIVE
+   --------------------------------------------------------------------------
+   Ajustes globais de responsividade além dos específicos de cada arquivo.
+   - Tipografia fluida
+   - Containers e espaçamentos
+   - Ajustes finos para desktop grande
+   ========================================================================== */
+
+/* TIPOGRAFIA FLUIDA BÁSICA ---------------------------------------------- */
+/* Mantém legibilidade em telas muito pequenas e muito grandes [web:85][web:88] */
+
+h1,
+.hero-title {
+  font-size: clamp(2.2rem, 1.8rem + 1.2vw, 3.2rem);
+}
+
+h2,
+.section-title,
+.form-title {
+  font-size: clamp(1.6rem, 1.4rem + 0.7vw, 2.2rem);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.6rem);
+}
+
+/* Texto padrão ajusta levemente em telas grandes */
+body {
+  font-size: clamp(0.95rem, 0.9rem + 0.15vw, 1.05rem);
+}
+
+/* CONTAINER & PADDING GLOBAIS ------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .site-wrapper {
+    /* um pouco menos de espaço entre seções em tablets */
+  }
+
+  .section {
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-bottom: 2rem;
+  }
+
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+}
+
+/* AJUSTES ESPECÍFICOS PARA TABLETS -------------------------------------- */
+
+@media (max-width: 1024px) {
+  /* hero mais compacto */
+  .hero {
+    row-gap: var(--space-lg);
+  }
+
+  .highlight-card,
+  .product-card,
+  .category-card {
+    border-radius: var(--radius-md);
+  }
+}
+
+/* MOBILE PEQUENO (ATÉ 480PX) -------------------------------------------- */
+
+@media (max-width: 480px) {
+  /* header já foi tratado em header.css; aqui só refinamos textos */
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .section-subtitle,
+  .footer-text {
+    font-size: 0.85rem;
+  }
+
+  .product-name {
+    font-size: 0.95rem;
+  }
+
+  .product-price {
+    font-size: 0.9rem;
+  }
+
+  .footer-container {
+    row-gap: var(--space-lg);
+  }
+
+  .form-card {
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* DESKTOP GRANDE (> 1280PX) --------------------------------------------- */
+
+@media (min-width: 1280px) {
+  .hero {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .section {
+    padding-bottom: var(--space-3xl);
+  }
+
+  /* leve aumento do espaço entre cards em telas grandes */
+  .product-grid,
+  .highlight-grid,
+  .categories-grid {
+    gap: var(--space-xl);
+  }
+}
+
+/* ORIENTAÇÃO PAISAGEM EM DISPOSITIVOS PEQUENOS -------------------------- */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .page-auth {
+    align-items: flex-start;
+    padding-top: var(--space-xl);
+  }
+
+  .form-card {
+    margin-top: var(--space-md);
+  }
+}
